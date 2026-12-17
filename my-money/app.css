@@ -4,3 +4,5 @@
 .settings-tools{display:flex;flex-direction:column;gap:10px;width:100%;margin:20px 0 8px}.settings-tools button{width:100%}.settings-note{font-size:11px;line-height:1.5;color:var(--muted);margin:5px 0 0}
 
 .settings-tools.hidden{display:none}
+
+.backup-download-link{display:block;text-align:center;color:var(--brand);font-size:13px;padding:10px}
