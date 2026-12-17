@@ -16,6 +16,13 @@ URL (when GitHub Pages is enabled for this repository):
 - The encryption key exists only in page memory while unlocked.
 - The service worker caches only the local application shell and refuses cross-origin requests.
 
+## Phase 1.1 security foundation
+- A random 256-bit data-encryption key encrypts the local vault payload with AES-GCM.
+- The data key is wrapped by a PIN-derived key; changing the PIN re-wraps the same data key.
+- Encrypted backups are protected with a separate password using PBKDF2-SHA256 and AES-GCM.
+- Backup creation and restore run locally in the browser. Backup files are not transmitted to GitHub or another server.
+- Backups should be stored securely and the backup password kept separately. My Money cannot recover a forgotten backup password.
+
 ## Important Phase 1 limitations
 - The dashboard currently displays empty/zero states; no transactions or card balances are fabricated.
 - Phase 1 establishes the encrypted local vault and app shell. Financial records, statement import, OCR, reminders, and backup/restore are future phases.
