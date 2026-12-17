@@ -113,7 +113,7 @@
         <div class="empty-icon large" id="placeholder-icon">▣</div>
         <h2 id="placeholder-heading">Credit cards are coming next</h2>
         <p id="placeholder-copy">Phase 2 will let you add cards, billing dates, balances and payment reminders.</p>
-        <div id="settings-tools" class="settings-tools hidden"><button id="change-pin-button" class="secondary-button" type="button">Change PIN</button><button id="backup-export-button" class="secondary-button" type="button">Create encrypted backup</button><button id="backup-import-button" class="secondary-button" type="button">Restore from backup</button><input id="backup-file" type="file" accept=".mymoney,.json,application/json" hidden><p class="settings-note">Backups are encrypted with a separate password. The password is not stored by My Money. Keep the backup file and password separate.</p></div><button id="placeholder-back" class="secondary-button" type="button">Back to dashboard</button>
+        <div id="settings-tools" class="settings-tools hidden"><button id="change-pin-button" class="secondary-button" type="button">Change PIN</button><button id="backup-export-button" class="secondary-button" type="button">Create encrypted backup</button><button id="backup-save-button" class="secondary-button hidden" type="button">Save backup file</button><a id="backup-download-link" class="backup-download-link" href="#" hidden>Download backup file</a><p id="backup-save-status" class="settings-note" aria-live="polite"></p><button id="backup-import-button" class="secondary-button" type="button">Restore from backup</button><input id="backup-file" type="file" accept=".mymoney,.json,application/json" hidden><p class="settings-note">Backups are encrypted with a separate password. The password is not stored by My Money. Keep the backup file and password separate.</p></div><button id="placeholder-back" class="secondary-button" type="button">Back to dashboard</button>
       </div>
       <nav class="bottom-nav" aria-label="Main navigation">
         <button class="nav-item" type="button" data-tab="home"><span>⌂</span><small>Home</small></button>
@@ -123,6 +123,6 @@
       </nav>
     </section>
   </main>
-  <script src="./app.js?v=5" defer></script>
+  <script src="./app.js?v=6" defer></script>
 </body>
 </html>
