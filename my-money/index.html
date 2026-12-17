@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="My Money — private, offline-first personal finance tracker.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="My Money">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./app.css">
+  <title>My Money</title>
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <section id="vault-screen" class="vault-screen" aria-labelledby="vault-title">
+      <div class="brand-mark" aria-hidden="true">M</div>
+      <p class="eyebrow">PRIVATE PERSONAL FINANCE</p>
+      <h1 id="vault-title">My Money</h1>
+      <p id="vault-description" class="muted">Your finances stay on this iPhone.</p>
+      <form id="vault-form" class="vault-card">
+        <label for="pin-input" id="pin-label">Create a 6-digit PIN</label>
+        <input id="pin-input" name="pin" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{6}" minlength="6" maxlength="6" required placeholder="••••••">
+        <label for="pin-confirm" id="confirm-label">Confirm your PIN</label>
+        <input id="pin-confirm" name="confirm" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{6}" minlength="6" maxlength="6" required placeholder="••••••">
+        <button class="primary-button" type="submit" id="vault-submit">Create secure vault</button>
+        <p id="vault-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="security-note"><span aria-hidden="true">🔒</span> Your PIN is never uploaded. If you forget it, encrypted data cannot be recovered.</p>
+    </section>
+
+    <section id="main-screen" class="main-screen hidden">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PERSONAL FINANCE</p>
+          <h1>My Money</h1>
+        </div>
+        <button id="lock-button" class="icon-button" type="button" aria-label="Lock application" title="Lock">⌑</button>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="muted small">Your overview</p>
+          <h2 id="month-heading">This month</h2>
+        </div>
+        <span class="privacy-pill"><span class="status-dot"></span> On this iPhone</span>
+      </section>
+
+      <section class="summary-grid" aria-label="Monthly summary">
+        <article class="summary-card income-card">
+          <span class="summary-label">Income</span>
+          <strong id="income-total">AED 0.00</strong>
+          <span class="summary-foot">Recorded this month</span>
+        </article>
+        <article class="summary-card expense-card">
+          <span class="summary-label">Expenses</span>
+          <strong id="expense-total">AED 0.00</strong>
+          <span class="summary-foot">Recorded this month</span>
+        </article>
+        <article class="summary-card balance-card">
+          <span class="summary-label">Net balance</span>
+          <strong id="balance-total">AED 0.00</strong>
+          <span class="summary-foot">Income less expenses</span>
+        </article>
+        <article class="summary-card due-card">
+          <span class="summary-label">Card payments</span>
+          <strong id="due-total">AED 0.00</strong>
+          <span class="summary-foot">Upcoming dues</span>
+        </article>
+      </section>
+
+      <section class="content-card">
+        <div class="section-heading">
+          <div><p class="eyebrow">ACTIVITY</p><h3>Recent transactions</h3></div>
+          <span class="coming-tag">Phase 3</span>
+        </div>
+        <div class="empty-state">
+          <div class="empty-icon" aria-hidden="true">↗</div>
+          <strong>No transactions yet</strong>
+          <p>Your imported and manually added transactions will appear here.</p>
+        </div>
+      </section>
+
+      <section class="content-card">
+        <div class="section-heading">
+          <div><p class="eyebrow">PAYMENTS</p><h3>Upcoming card dues</h3></div>
+          <span class="coming-tag">Phase 2</span>
+        </div>
+        <div class="empty-state compact">
+          <div class="empty-icon" aria-hidden="true">▣</div>
+          <strong>No cards added</strong>
+          <p>Add your credit cards in the next phase.</p>
+        </div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-item active" type="button" data-tab="home"><span>⌂</span><small>Home</small></button>
+        <button class="nav-item" type="button" data-tab="cards"><span>▣</span><small>Cards</small></button>
+        <button class="nav-item" type="button" data-tab="transactions"><span>↕</span><small>Activity</small></button>
+        <button class="nav-item" type="button" data-tab="settings"><span>⚙</span><small>Settings</small></button>
+      </nav>
+    </section>
+
+    <section id="placeholder-screen" class="placeholder-screen hidden">
+      <header class="topbar">
+        <button id="back-home" class="icon-button" type="button" aria-label="Back to dashboard">←</button>
+        <div><p class="eyebrow">MY MONEY</p><h1 id="placeholder-title">Cards</h1></div>
+        <span class="spacer"></span>
+      </header>
+      <div class="content-card placeholder-card">
+        <div class="empty-icon large" id="placeholder-icon">▣</div>
+        <h2 id="placeholder-heading">Credit cards are coming next</h2>
+        <p id="placeholder-copy">Phase 2 will let you add cards, billing dates, balances and payment reminders.</p>
+        <button id="placeholder-back" class="secondary-button" type="button">Back to dashboard</button>
+      </div>
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-item" type="button" data-tab="home"><span>⌂</span><small>Home</small></button>
+        <button class="nav-item" type="button" data-tab="cards"><span>▣</span><small>Cards</small></button>
+        <button class="nav-item" type="button" data-tab="transactions"><span>↕</span><small>Activity</small></button>
+        <button class="nav-item" type="button" data-tab="settings"><span>⚙</span><small>Settings</small></button>
+      </nav>
+    </section>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
